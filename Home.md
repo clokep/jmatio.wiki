@@ -18,11 +18,28 @@ A few notes about how I created this unified JMatIO repository.
 
 3. Pull in the GitHub history.
 
-    `git pull git@github.com:gradusnikov/jmatio.git
+    `git pull git@github.com:gradusnikov/jmatio.git`
 
 3. Look through lots of history...(luckily I did this part for you already...), note that [r100](http://sourceforge.net/p/jmatio/code/100/tree/) is essentially cca8399a970aee98bcc0415795205ba7b17bfa4d, with some file moves. And that [r69](http://sourceforge.net/p/jmatio/code/69/tree/) is the parent of [r78](http://sourceforge.net/p/jmatio/code/78/tree/) (this is the `kd` branch). (I doubt the second hashes below would be the same if someone else did it.)
 
     ```
+    # Move files around so the revisions mostly match.
+    git mv JMatIO/* .
+    git mv JMatIO/.* .
+    mkdir -p src/main/java
+    git mv prod/* src/main/java/
+    mkdir -p src/test/java
+    git mv test/com/ src/test/java/
+    mkdir -p src/test/resources
+    git mv test/* src/test/resources/
+    # Hand modify build.xml to point to the new paths.
+    git commit --all -m "Prepare for graft."
+
+    git rm -r *
+    git checkout cca8399a970aee98bcc0415795205ba7b17bfa4d -- *
+    # You'll notice there's only a couple dozen actual changes at this point.
+    git commit -m "Graft commit to cca8399."
+
     # Fix the parent of the kd branch: replace d52aece with 86da1d.
     git replace d52aece8a31efbf6a0db1f4c0b21dbca8f75a809 86da1dcd7df8b2dab556a6873476e19633614456
 
