@@ -1,0 +1,39 @@
+A few notes about how I created this unified JMatIO repository.
+
+1. Create the authors map as `jmatio-authoraliases`
+    ```
+    wgradkowski = Wojciech Gradkowski <wgradkowski@gmail.com>
+    (no author) = Unknown <unknown@unknown.invalid>
+    root = Unknown <unknown@unknown.invalid>
+    kundeng06 = Kun Deng <unknown@unknown.invalid>
+    tkutz = Tim Kutz <unknown@unknown.invalid>
+    ```
+
+2. Convert the old [sourceforge history](http://sourceforge.net/p/jmatio/code/HEAD/tree/):
+
+    ```
+    git svn clone --stdlayout --prefix=origin/ --authors-file=jmatio-authoraliases http://svn.code.sf.net/p/jmatio/code/ jmatio
+    cd jmatio
+    ```
+
+3. Pull in the GitHub history.
+
+    `git pull git@github.com:gradusnikov/jmatio.git
+
+3. Look through lots of history...(luckily I did this part for you already...), note that [r100](http://sourceforge.net/p/jmatio/code/100/tree/) is essentially cca8399a970aee98bcc0415795205ba7b17bfa4d, with some file moves. And that [r69](http://sourceforge.net/p/jmatio/code/69/tree/) is the parent of [r78](http://sourceforge.net/p/jmatio/code/78/tree/) (this is the `kd` branch). (I doubt the second hashes below would be the same if someone else did it.)
+
+    ```
+    # Fix the parent of the kd branch: replace d52aece with 86da1d.
+    git replace d52aece8a31efbf6a0db1f4c0b21dbca8f75a809 86da1dcd7df8b2dab556a6873476e19633614456
+
+    # Fix the parent of the GitHub branch: replace foo with a new commit, foo.
+    git replace cca8399a970aee98bcc0415795205ba7b17bfa4d 78d456fb065bd9f9356a7b2a8d9cbf79a0675871
+    ```
+
+4. Pushing the `replace` refs (I had to do this, you don't need to!)
+
+    `git push origin 'refs/replace/*'`
+
+5. Pull the `replace` refs (you do this part!)
+
+    `git fetch origin 'refs/replace/*:refs/replace/*'`
