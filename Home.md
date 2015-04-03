@@ -20,7 +20,7 @@ A few notes about how I created this unified JMatIO repository.
 
     `git pull git@github.com:gradusnikov/jmatio.git`
 
-3. Look through lots of history...(luckily I did this part for you already...), note that [r100](http://sourceforge.net/p/jmatio/code/100/tree/) is essentially cca8399a970aee98bcc0415795205ba7b17bfa4d, with some file moves. And that [r69](http://sourceforge.net/p/jmatio/code/69/tree/) is the parent of [r78](http://sourceforge.net/p/jmatio/code/78/tree/) (this is the `kd` branch). (I doubt the second hashes below would be the same if someone else did it.)
+3. Look through lots of history...(luckily I did this part for you already...), note that [r100](http://sourceforge.net/p/jmatio/code/100/tree/) is essentially [cca839](https://github.com/clokep/jmatio/commit/cca8399a970aee98bcc0415795205ba7b17bfa4d), with some file moves. And that [r69](http://sourceforge.net/p/jmatio/code/69/tree/) is the parent of [r78](http://sourceforge.net/p/jmatio/code/78/tree/) (this is the `kd` branch). (I doubt the second hashes below would be the same if someone else did it.)
 
     ```
     # Move files around so the revisions mostly match.
